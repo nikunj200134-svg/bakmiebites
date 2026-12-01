@@ -8,19 +8,46 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PRODUCTS } from '@/data/products';
 import { ProductCard } from '@/components/ui/ProductCard';
+import { SITE_URL } from '@/config/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Our Flavours | Peri Peri, Tangy Tomato & Cheese Burst — BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Our Popcorn Flavours | Peri Peri, Tangy Tomato & Cheese Burst — BakmieBites',
   description:
-    'Explore BakmieBites small-batch gourmet popcorn flavours: Peri Peri Crunch, Tangy Tomato, and Cheese Burst. Made with 100% whole-grain corn and refined sunflower oil.',
-};
+    'Explore BakmieBites gourmet popcorn flavours: Peri Peri Crunch, Tangy Tomato, Cheese Burst, and Variety 3-Pack. Whole-grain Non-GMO popcorn popped in sunflower oil.',
+  path: '/flavours',
+  keywords: [
+    'BakmieBites flavours',
+    'Peri Peri popcorn India',
+    'Tangy Tomato popcorn',
+    'Cheese Burst popcorn',
+  ],
+  image: '/images/products/peri-peri-pack-front.webp',
+});
 
 const CORE_FLAVOURS = PRODUCTS.filter((p) => p.slug !== 'variety-trio');
 const VARIETY_PACK = PRODUCTS.find((p) => p.slug === 'variety-trio');
 
 export default function AllFlavoursPage() {
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'BakmieBites Gourmet Popcorn Flavours',
+    itemListElement: PRODUCTS.map((p, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${p.name} — ${p.flavour}`,
+      url: `${SITE_URL}/products/${p.slug}`,
+      image: `${SITE_URL}${p.image}`,
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-[var(--white)] flex flex-col justify-between selection:bg-[var(--yellow)] selection:text-[var(--ink)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <AnnouncementBar />
       <Header />
 

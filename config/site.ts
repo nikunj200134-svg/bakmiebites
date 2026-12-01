@@ -3,6 +3,7 @@
  * Single source of truth for brand identity, contact routes, and social links.
  */
 
+export const SITE_URL = 'https://bakmiebites.in';
 export const BRAND_NAME = 'BakmieBites';
 export const BRAND_PHILOSOPHY = 'A Little More Care in Every Kernel';
 export const WHATSAPP_NUMBER = '917290042934'; // Country code 91 + 10-digit number

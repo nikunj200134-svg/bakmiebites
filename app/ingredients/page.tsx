@@ -7,12 +7,20 @@ import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PRODUCTS } from '@/lib/tokens';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Our Ingredients & Benefits | Whole-Grain Corn & Sunflower Oil — BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Popcorn Ingredients & Nutrition Benefits | Zero Palm Oil — BakmieBites',
   description:
-    'Learn about BakmieBites ingredients: whole-grain corn, pure refined sunflower oil, strictly zero palm oil, natural seasonings, and clean nutritional benefits.',
-};
+    'See what goes into BakmieBites popcorn: Non-GMO whole-grain corn, edible sunflower oil, real pantry spices, zero palm oil, zero trans fat, and dietary fibre benefits.',
+  path: '/ingredients',
+  keywords: [
+    'BakmieBites ingredients',
+    'sunflower oil popcorn',
+    'no palm oil popcorn India',
+    'whole grain popcorn nutrition',
+  ],
+});
 
 const CORE_INGREDIENTS = [
   {

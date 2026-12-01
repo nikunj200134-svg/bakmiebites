@@ -7,12 +7,16 @@ import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { BRAND_NAME, BRAND_PHILOSOPHY } from '@/config/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About Us | BakmieBites — Brand Story & Philosophy',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About BakmieBites | Our Popcorn Story & Philosophy',
   description:
-    'Discover the story behind BakmieBites gourmet popcorn, why we started, and our guiding philosophy: A Little More Care in Every Kernel.',
-};
+    'Learn why BakmieBites started crafting small-batch gourmet popcorn at home in Gurugram with Non-GMO whole-grain corn, edible sunflower oil, and zero palm oil.',
+  path: '/about',
+  keywords: ['About BakmieBites', 'BakmieBites Gurugram', 'A Little More Care in Every Kernel'],
+  image: '/images/lifestyle/fresh-popcorn-enjoyment.webp',
+});
 
 const APPROACH_PILLARS = [
   {

@@ -7,14 +7,30 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Accordion } from '@/components/ui/Accordion';
 import { FAQS } from '@/data/faqs';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'FAQs | BakmieBites Gourmet Popcorn',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Popcorn FAQs | BakmieBites Gourmet Popcorn',
   description:
-    'Answers to common questions about BakmieBites whole-grain popcorn, pure sunflower oil, small-batch home crafting, allergens, and retail enquiries.',
-};
+    'Answers about BakmieBites whole-grain popcorn, edible sunflower oil, small-batch home crafting, allergens, storage instructions, and stockist enquiries.',
+  path: '/faqs',
+  keywords: ['BakmieBites FAQs', 'no palm oil popcorn FAQ', 'BakmieBites allergens'],
+});
 
 export default function FAQsPage() {
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
+
   const accordionItems = FAQS.map((faq, i) => ({
     id: `faq-${i}`,
     title: faq.q,
@@ -25,6 +41,10 @@ export default function FAQsPage() {
 
   return (
     <div className="min-h-screen bg-[var(--white)] flex flex-col justify-between selection:bg-[var(--yellow)] selection:text-[var(--ink)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <AnnouncementBar />
       <Header />
 

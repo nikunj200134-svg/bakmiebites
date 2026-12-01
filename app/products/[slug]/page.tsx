@@ -9,6 +9,8 @@ import { InsideThePopcorn } from '@/components/pdp/InsideThePopcorn';
 import { TastesFeelsDoes } from '@/components/pdp/TastesFeelsDoes';
 import { RelatedCarousel } from '@/components/pdp/RelatedCarousel';
 import { PRODUCTS, getProductBySlug } from '@/lib/tokens';
+import { BRAND_NAME, SITE_URL } from '@/config/site';
+import { buildPageMetadata } from '@/lib/seo';
 
 interface ProductPageProps {
   params: Promise<{
@@ -27,26 +29,21 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = getProductBySlug(slug);
   if (!product) {
     return {
-      title: 'Flavour Not Found | BakmieBites',
+      title: `Flavour Not Found | ${BRAND_NAME}`,
     };
   }
 
-  return {
-    title: `${product.flavour} Popcorn | BakmieBites`,
-    description: `${product.description} Popped in refined sunflower oil with natural protein, high fibre, and zero palm oil.`,
-    openGraph: {
-      title: `${product.flavour} Popcorn | BakmieBites`,
-      description: product.description,
-      images: [
-        {
-          url: product.image,
-          width: 800,
-          height: 800,
-          alt: `${product.name} - ${product.flavour}`,
-        },
-      ],
-    },
-  };
+  return buildPageMetadata({
+    title: `${product.flavour} Gourmet Popcorn | ${BRAND_NAME}`,
+    description: `${product.description} Popped in edible sunflower oil with natural fibre and zero palm oil.`,
+    path: `/products/${product.slug}`,
+    keywords: [
+      `${product.flavour} popcorn`,
+      `BakmieBites ${product.flavour}`,
+      'no palm oil popcorn India',
+    ],
+    image: product.image,
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
@@ -57,17 +54,40 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  // Brand showcase JSON-LD structured data (no commercial offers)
+  // Brand showcase JSON-LD structured data (Product + BreadcrumbList)
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `${product.name} - ${product.flavour}`,
-    image: product.image,
-    description: product.description,
-    brand: {
-      '@type': 'Brand',
-      name: 'BakmieBites',
-    },
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: `${product.name} - ${product.flavour}`,
+        image: `${SITE_URL}${product.image}`,
+        description: product.description,
+        url: `${SITE_URL}/products/${product.slug}`,
+        brand: {
+          '@type': 'Brand',
+          name: BRAND_NAME,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Our Flavours',
+            item: `${SITE_URL}/flavours`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: product.flavour,
+            item: `${SITE_URL}/products/${product.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

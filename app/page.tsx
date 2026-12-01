@@ -12,12 +12,22 @@ import { Testimonials } from '@/components/Testimonials';
 import { CommunityGallery } from '@/components/CommunityGallery';
 import { HomeContactCta } from '@/components/HomeContactCta';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'BakmieBites | Small-Batch Gourmet Popcorn Crafted With Care',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'BakmieBites | Small-Batch Gourmet Popcorn — Made With Care in India',
   description:
-    'Discover BakmieBites gourmet popcorn—Peri Peri, Tangy Tomato, and Cheese Burst. Made at home in small batches with 100% whole-grain corn, pure sunflower oil, and zero palm oil.',
-};
+    'BakmieBites makes small-batch gourmet popcorn at home using whole-grain Non-GMO corn and pure sunflower oil with zero palm oil. Try Peri Peri, Tangy Tomato, and Cheese Burst popcorn.',
+  path: '/',
+  keywords: [
+    'BakmieBites',
+    'BakmieBites popcorn',
+    'gourmet popcorn India',
+    'buy healthy popcorn India',
+    'no palm oil popcorn',
+  ],
+  image: '/images/hero/pexels-electra-studio-32883186-30925503.webp',
+});
 
 export default function Home() {
   return (

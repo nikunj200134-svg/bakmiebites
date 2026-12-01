@@ -5,11 +5,13 @@ import { ArrowLeft } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy | BakmieBites Gourmet Popcorn',
   description: 'Privacy Policy and information practices for the BakmieBites website.',
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (

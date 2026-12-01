@@ -18,12 +18,15 @@ import {
   INSTAGRAM_URL,
   WHATSAPP_NUMBER,
 } from '@/config/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Contact Us | BakmieBites — Business Enquiries & Customer Feedback',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact BakmieBites | Business Enquiries & Customer Feedback',
   description:
-    'Get in touch with BakmieBites for retail partnerships, stockist enquiries, customer feedback, official email, and Instagram.',
-};
+    'Contact BakmieBites at Hello@bakmiebites.in or +91 72900 42934 for Gurugram & India retail partnerships, wholesale popcorn enquiries, and customer feedback.',
+  path: '/contact',
+  keywords: ['Contact BakmieBites', 'BakmieBites phone number', 'BakmieBites Gurugram'],
+});
 
 export default function ContactPage() {
   return (

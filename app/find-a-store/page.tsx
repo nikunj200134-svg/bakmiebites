@@ -5,12 +5,15 @@ import { ArrowLeft, MapPin, MessageSquare } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Find a Store | BakmieBites Retail & Stockists',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Find BakmieBites Near You | Gurugram & Delhi NCR Popcorn Stockists',
   description:
-    'Find BakmieBites small-batch gourmet popcorn near you in Gurgaon & Delhi NCR, or contact us for retail stockist enquiries.',
-};
+    'Find BakmieBites small-batch gourmet popcorn near you in Gurugram and Delhi NCR, or contact us for retail stockist enquiries.',
+  path: '/find-a-store',
+  keywords: ['buy BakmieBites Gurugram', 'BakmieBites store locator', 'gourmet popcorn Gurugram'],
+});
 
 export default function FindAStorePage() {
   return (

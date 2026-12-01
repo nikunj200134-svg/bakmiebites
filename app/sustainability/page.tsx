@@ -5,12 +5,15 @@ import { ArrowLeft, Leaf, Heart, Recycle } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Sustainability & Sourcing | BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Sustainability & Zero Palm Oil Sourcing | BakmieBites',
   description:
-    'Our mindful approach to sourcing, eco-conscious oil selection, and plant-powered snacking.',
-};
+    'Learn about BakmieBites zero palm oil promise, Non-GMO whole-grain corn sourcing, and mindful small-batch popcorn preparation.',
+  path: '/sustainability',
+  keywords: ['no palm oil snacks India', 'sustainable popcorn India', 'BakmieBites sourcing'],
+});
 
 export default function SustainabilityPage() {
   return (

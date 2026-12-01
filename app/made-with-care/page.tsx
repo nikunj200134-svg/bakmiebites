@@ -7,12 +7,16 @@ import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { BRAND_PHILOSOPHY } from '@/config/site';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Made With Care | Small Batch, Made at Home — BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Made With Care | Small-Batch Popcorn Made at Home — BakmieBites',
   description:
-    'Step inside the BakmieBites craft kitchen. See how every small batch travels from carefully selected whole-grain corn to sunflower oil popping, real spices, and airtight packaging.',
-};
+    'Follow the BakmieBites small-batch popcorn process from Non-GMO whole-grain corn to pure sunflower oil popping, hand-tossed seasoning, and fresh packaging.',
+  path: '/made-with-care',
+  keywords: ['Small batch popcorn India', 'homemade gourmet popcorn', 'BakmieBites craft process'],
+  image: '/images/lifestyle/corn-cobs-harvest.webp',
+});
 
 const PROCESS_STEPS = [
   {

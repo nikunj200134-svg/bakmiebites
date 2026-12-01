@@ -5,11 +5,13 @@ import { ArrowLeft } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | BakmieBites',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Service | BakmieBites Gourmet Popcorn',
   description: 'Terms of Service and legal terms for BakmieBites gourmet popcorn showcase website.',
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (
