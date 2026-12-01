@@ -6,30 +6,30 @@ export interface FAQItem {
 export const FAQS: FAQItem[] = [
   {
     q: 'What cooking oil do you use to pop BakmieBites?',
-    a: 'We pop 100% of our popcorn exclusively in pure refined sunflower oil. We NEVER use palm oil, hydrogenated fats, or vanaspati.',
+    a: 'We pop our popcorn exclusively in edible sunflower oil. We never use palm oil or hydrogenated fats, keeping every batch trans fat free.',
   },
   {
-    q: 'Are BakmieBites popcorn flavours gluten-free and vegan?',
-    a: 'Our Peri Peri Crunch and Tangy Tomato flavours are 100% vegan and naturally gluten-free. Our Cheddar Cheese flavour contains real milk solids and cheese powder, making it vegetarian (TODO: verify final packaging certifications for allergen lines).',
+    q: 'Are BakmieBites popcorn flavours gluten-free, vegetarian, and allergen-safe?',
+    a: 'All BakmieBites flavours are vegetarian and made with Non-GMO, naturally gluten-free whole-grain corn. Please note our allergen declaration: Peri Peri declares "May Contain Milk" and Cheese Burst contains milk ingredients.',
   },
   {
     q: 'Where are BakmieBites products crafted?',
-    a: 'BakmieBites is handcrafted in small artisanal batches in India using non-GMO whole-grain corn kernels and regionally sourced spices.',
+    a: 'BakmieBites is prepared in small batches at home in Gurugram, Haryana, India (FSSAI Reg. No. 20826002002250) to ensure freshness, flavour, and crunch with a little more care in every kernel.',
   },
   {
     q: 'What makes BakmieBites "Better For You"?',
-    a: 'Unlike conventional snacks popped in cheap palm oil, BakmieBites delivers natural whole-grain dietary fibre, plant protein, zero trans fats, and zero artificial food colourings.',
+    a: 'Unlike mass-produced snacks popped in cheap palm oil, BakmieBites is crafted with premium whole-grain Non-GMO corn, rich in natural dietary fibre, trans fat free, and seasoned with bold kitchen spices.',
   },
   {
-    q: 'How do I place bulk orders for events, gifting, or retail distribution?',
-    a: 'Click our "Contact Us" button anywhere on the site to message us directly on WhatsApp or Email. Our team responds promptly with catalog details and wholesale pricing.',
+    q: 'What seasonings and ingredients are used in Peri Peri Gourmet Popcorn?',
+    a: 'Our Peri Peri pouch blends whole-grain corn and edible sunflower oil with onion, garlic, dry mango, ginger powder, oregano powder, salt, chilli, spices and condiments, acidity regulator (INS 330), flavour enhancer (INS 621), and permitted natural colour(s).',
   },
   {
-    q: 'What is the shelf life of BakmieBites popcorn?',
-    a: 'Our nitro-flushed foil pouches keep the popcorn crispy and fresh for up to 6 months from manufacture date when stored in a cool, dry place away from direct sunlight (TODO: Confirm exact back-of-pack shelf life testing).',
+    q: 'How should I store BakmieBites popcorn?',
+    a: 'Store in a cool, dry place away from direct sunlight. Do not consume if the pack is damaged or tampered with.',
   },
   {
-    q: 'Do you add artificial preservatives or MSG?',
-    a: 'No. We rely on airtight foil packaging and natural seasonings to keep our popcorn fresh and delicious without artificial preservatives.',
+    q: 'How do I reach out for business enquiries, retail stockists, or feedback?',
+    a: 'Visit our Contact Us page to submit a business enquiry or customer feedback, or reach us at Hello@bakmiebites.in and +91 72900 42934.',
   },
 ];

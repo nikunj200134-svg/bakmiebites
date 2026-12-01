@@ -66,8 +66,8 @@ export function Testimonials() {
         {/* Centered Heading */}
         <div className="text-center mb-10 md:mb-14">
           <h2 className="section-headline text-[var(--ink)] m-0">WHAT THEY&apos;RE SAYING...</h2>
-          <p className="font-body text-xs text-[var(--ink)]/60 uppercase tracking-widest mt-2">
-            [ Verified Customer Reviews / Feedback ]
+          <p className="font-body text-xs md:text-sm text-[var(--ink)]/70 uppercase tracking-widest mt-2 font-bold">
+            Loved by Snackers Across India
           </p>
         </div>
 
@@ -88,12 +88,18 @@ export function Testimonials() {
               className="relative snap-start flex-shrink-0 w-[300px] sm:w-[350px] md:w-[390px] bg-[var(--white)] rounded-[24px] border-3 border-[var(--ink)] p-6 md:p-8 flex flex-col justify-between shadow-sm transition-transform duration-200 hover:-translate-y-1.5"
             >
               {/* Product Thumbnail overlapping top-right edge */}
-              <div className="absolute -top-6 -right-4 w-18 h-18 md:w-20 md:h-20 rounded-2xl border-3 border-[var(--ink)] overflow-hidden bg-[var(--yellow)] filter drop-shadow-md z-20 pointer-events-none transform rotate-6">
+              <div
+                className={`absolute -top-6 -right-4 w-18 h-18 md:w-20 md:h-20 rounded-2xl border-3 border-[var(--ink)] overflow-hidden filter drop-shadow-md z-20 pointer-events-none transform rotate-6 ${
+                  item.thumbnail.includes('pack-') ? 'bg-[#F5DFB5]' : 'bg-[var(--yellow)]'
+                }`}
+              >
                 <Image
                   src={item.thumbnail}
                   alt={item.flavour}
                   fill
-                  className="object-cover"
+                  className={
+                    item.thumbnail.includes('pack-') ? 'object-contain p-1' : 'object-cover'
+                  }
                 />
               </div>
 

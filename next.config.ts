@@ -36,13 +36,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/about',
-        destination: '/ingredients',
+        source: '/about-us',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/contact-us',
+        destination: '/contact',
         permanent: true,
       },
       {
         source: '/nutrition',
         destination: '/ingredients',
+        permanent: true,
+      },
+      {
+        source: '/products/cheese-burst',
+        destination: '/products/cheddar-cheese',
         permanent: true,
       },
     ];

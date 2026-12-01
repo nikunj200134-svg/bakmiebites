@@ -1,7 +1,6 @@
-export interface NutritionFact {
+export interface NutritionHighlight {
   label: string;
-  per100g: string;
-  perServing: string;
+  value: string;
 }
 
 export interface ProductItem {
@@ -11,9 +10,6 @@ export interface ProductItem {
   flavour: string;
   tagline: string;
   tag: string;
-  showPrice?: boolean;
-  price?: string;
-  numericPrice?: number;
   bgColor: string;
   accentTint: string;
   textColor: string;
@@ -23,10 +19,9 @@ export interface ProductItem {
   highlights: string[];
   description: string;
   ingredients: string;
-  nutrition: {
-    servingSize: string;
-    items: NutritionFact[];
-  };
+  allergen?: string;
+  storage?: string;
+  nutritionProfile: NutritionHighlight[];
   tastesFeelsDoes: {
     tastesTitle: string;
     tastesDesc: string;
@@ -43,49 +38,44 @@ export const PRODUCTS: ProductItem[] = [
     slug: 'peri-peri',
     id: 'peri-peri',
     name: 'BAKMIEBITES POPCORN',
-    flavour: 'PERI PERI CRUNCH',
-    tagline: 'The fiery, plant-powered snack your pantry is missing.',
+    flavour: 'PERI PERI',
+    tagline: 'Big Crunch. Bold Peri Peri. Crunch With a Kick!',
     tag: 'NEW',
-    showPrice: false,
-    price: '₹240',
-    numericPrice: 240,
     bgColor: 'var(--orange-red)',
     accentTint: '#FFF4EA',
     textColor: 'var(--orange-red)',
-    image: '/images/products/pexels-sarah-rosado-1025745902-39816189.webp',
+    image: '/images/products/peri-peri-pack-front.webp',
     images: [
+      '/images/products/peri-peri-pack-front.webp',
+      '/images/products/peri-peri-pack-back.webp',
       '/images/products/pexels-sarah-rosado-1025745902-39816189.webp',
       '/images/products/pexels-helloaesthe-8652476.webp',
-      '/images/products/pexels-kontraa-35854766.webp',
-      '/images/hero/pexels-electra-studio-32883186-30925503.webp',
     ],
-    badges: ['NATURAL PROTEIN', 'HIGH FIBRE', 'NO PALM OIL'],
-    highlights: ['Natural Protein', 'High Fibre', 'No Palm Oil'],
+    badges: ['NO PALM OIL', 'RICH IN FIBRE', 'WHOLE GRAIN'],
+    highlights: ['No Palm Oil', 'Rich in Fibre', 'Gluten Free • Non-GMO'],
     description:
-      'Popped hot in pure refined sunflower oil and generously tossed in crushed African bird’s eye chilli, roasted garlic, paprika, and garden herbs. High in whole-grain fibre and natural plant protein.',
+      'Unlike mass-produced snacks, our Peri Peri Gourmet Popcorn is carefully prepared in small batches at home to ensure exceptional freshness, flavour and crunch. Made from premium whole-grain NON-GMO corn and edible sunflower oil—trans fat free with zero compromises.',
     ingredients:
-      'Corn Kernels (72%), Refined Sunflower Oil (18%), Peri Peri Seasoning [Chilli Powder, Garlic Powder, Onion Powder, Black Pepper, Oregano, Citric Acid (E330), Salt]. Contains NO Palm Oil, NO Artificial Colours, NO Preservatives. (TODO: Verify exact back-of-pack label)',
-    nutrition: {
-      servingSize: '30g (About 1.5 cups)',
-      items: [
-        { label: 'Energy (Calories)', per100g: '490 kcal', perServing: '147 kcal' },
-        { label: 'Protein', per100g: '8.4 g', perServing: '2.5 g' },
-        { label: 'Dietary Fibre', per100g: '9.2 g', perServing: '2.8 g' },
-        { label: 'Total Carbohydrates', per100g: '62.0 g', perServing: '18.6 g' },
-        { label: 'Total Fat (Sunflower Oil)', per100g: '23.0 g', perServing: '6.9 g' },
-        { label: 'Saturated Fat', per100g: '2.8 g', perServing: '0.8 g' },
-        { label: 'Trans Fat', per100g: '0.0 g', perServing: '0.0 g' },
-        { label: 'Cholesterol', per100g: '0.0 mg', perServing: '0.0 mg' },
-        { label: 'Sodium', per100g: '520 mg', perServing: '156 mg' },
-      ],
-    },
+      'Corn, edible sunflower oil, onion, garlic, dry mango, ginger powder, oregano powder, salt, chilli, spices and condiments, acidity regulator (INS 330), flavour enhancer (INS 621), permitted natural colour(s). Allergen Declaration: May Contain Milk.',
+    allergen: 'May Contain Milk',
+    storage:
+      'Store in a cool, dry place away from direct sunlight. Do not consume if the pack is damaged or tampered with.',
+    nutritionProfile: [
+      { label: 'Grain Base', value: 'Whole-Grain Non-GMO Corn' },
+      { label: 'Cooking Oil', value: 'Edible Sunflower Oil' },
+      { label: 'Dietary Fibre', value: 'Rich in Natural Fibre' },
+      { label: 'Fat & Palm Oil', value: 'Trans Fat Free · No Palm Oil' },
+      { label: 'Allergen Declaration', value: 'May Contain Milk' },
+      { label: 'Craft Standard', value: 'Small Batch + Made at Home' },
+    ],
     tastesFeelsDoes: {
-      tastesTitle: 'TASTES BOLD & FIERY',
-      tastesDesc: 'Spicy African bird’s eye chillies and tangy herbs delivering an authentic masala crunch.',
+      tastesTitle: 'BIG CRUNCH. BOLD PERI PERI.',
+      tastesDesc:
+        'Chilli, roasted garlic, onion, dry mango, ginger, and oregano delivering crunch with a kick!',
       feelsTitle: 'FEELS LIGHT & CRISPY',
-      feelsDesc: 'Popped in refined sunflower oil with zero trans fats so you stay energized, never heavy.',
-      doesTitle: 'DOES GOOD FOR YOU',
-      doesDesc: '100% whole-grain corn rich in dietary fibre and natural plant-powered fuel.',
+      feelsDesc: 'Popped in edible sunflower oil, trans fat free with zero palm oil.',
+      doesTitle: 'WHOLE-GRAIN GOODNESS',
+      doesDesc: 'Non-GMO, gluten-free whole-grain corn rich in dietary fibre with no compromises.',
     },
     related: ['tangy-tomato', 'cheddar-cheese', 'variety-trio'],
   },
@@ -96,9 +86,6 @@ export const PRODUCTS: ProductItem[] = [
     flavour: 'TANGY TOMATO',
     tagline: 'Sun-ripened tomatoes meets zesty Indian chaat spices.',
     tag: 'POPULAR',
-    showPrice: false,
-    price: '₹240',
-    numericPrice: 240,
     bgColor: 'var(--lilac)',
     accentTint: '#F7F2FA',
     textColor: 'var(--orange-red)',
@@ -109,33 +96,32 @@ export const PRODUCTS: ProductItem[] = [
       '/images/products/pexels-irina-2159736725-39286241.webp',
       '/images/hero/pexels-tima-miroshnichenko-7991162.webp',
     ],
-    badges: ['NATURAL PROTEIN', 'HIGH FIBRE', 'NO PALM OIL'],
-    highlights: ['Natural Protein', 'High Fibre', 'No Palm Oil'],
+    badges: ['NO PALM OIL', 'RICH IN FIBRE', 'WHOLE GRAIN'],
+    highlights: ['No Palm Oil', 'Rich in Fibre', 'Gluten Free • Non-GMO'],
     description:
-      'Juicy, sun-drenched tomatoes blended with tangy chaat spices and Himalayan rock salt. A nostalgic, lip-smacking crunch that is 100% vegan and cholesterol free.',
+      'Juicy, sun-drenched tomatoes blended with tangy chaat spices and Himalayan rock salt. Carefully prepared in small batches at home using whole-grain Non-GMO corn and edible sunflower oil.',
     ingredients:
-      'Corn Kernels (73%), Refined Sunflower Oil (18%), Tangy Tomato Seasoning [Tomato Powder, Sugar, Black Salt, Cumin Powder, Dry Mango (Amchur), Citric Acid (E330), Natural Spices]. Contains NO Palm Oil, NO Artificial Colours. (TODO: Verify exact back-of-pack label)',
-    nutrition: {
-      servingSize: '30g (About 1.5 cups)',
-      items: [
-        { label: 'Energy (Calories)', per100g: '485 kcal', perServing: '145 kcal' },
-        { label: 'Protein', per100g: '8.1 g', perServing: '2.4 g' },
-        { label: 'Dietary Fibre', per100g: '8.9 g', perServing: '2.7 g' },
-        { label: 'Total Carbohydrates', per100g: '63.5 g', perServing: '19.0 g' },
-        { label: 'Total Fat (Sunflower Oil)', per100g: '22.5 g', perServing: '6.7 g' },
-        { label: 'Saturated Fat', per100g: '2.6 g', perServing: '0.8 g' },
-        { label: 'Trans Fat', per100g: '0.0 g', perServing: '0.0 g' },
-        { label: 'Cholesterol', per100g: '0.0 mg', perServing: '0.0 mg' },
-        { label: 'Sodium', per100g: '490 mg', perServing: '147 mg' },
-      ],
-    },
+      'Corn, edible sunflower oil, Tangy Tomato Seasoning [Tomato Powder, Raw Cane Sugar, Black Salt, Cumin Powder, Dry Mango (Amchur), Acidity Regulator (INS 330), Spices and Condiments, Permitted Natural Colour(s)]. Zero Palm Oil.',
+    allergen: 'Prepared in a facility that handles milk ingredients.',
+    storage:
+      'Store in a cool, dry place away from direct sunlight. Do not consume if the pack is damaged or tampered with.',
+    nutritionProfile: [
+      { label: 'Grain Base', value: 'Whole-Grain Non-GMO Corn' },
+      { label: 'Cooking Oil', value: 'Edible Sunflower Oil' },
+      { label: 'Dietary Fibre', value: 'Rich in Natural Fibre' },
+      { label: 'Fat & Palm Oil', value: 'Trans Fat Free · No Palm Oil' },
+      { label: 'Dietary Profile', value: 'Vegetarian & Gluten-Free Grain' },
+      { label: 'Craft Standard', value: 'Small Batch + Made at Home' },
+    ],
     tastesFeelsDoes: {
       tastesTitle: 'TASTES TANGY & SWEET',
-      tastesDesc: 'Sun-dried tomatoes paired with desi amchur and chaat seasonings for an addictive tang.',
+      tastesDesc:
+        'Sun-dried tomatoes paired with desi amchur and chaat seasonings for an addictive tang.',
       feelsTitle: 'FEELS REFRESHING',
-      feelsDesc: 'Lightly seasoned and popped without palm oil for a clean mouthfeel and crisp snap.',
+      feelsDesc:
+        'Lightly seasoned and popped without palm oil for a clean mouthfeel and crisp snap.',
       doesTitle: 'DOES GOOD FOR DIGESTION',
-      doesDesc: 'High fibre whole grains that support healthy gut bacteria and sustained satiety.',
+      doesDesc: 'High-fibre whole grains that support comfortable digestion and lasting satiety.',
     },
     related: ['peri-peri', 'cheddar-cheese', 'variety-trio'],
   },
@@ -143,12 +129,9 @@ export const PRODUCTS: ProductItem[] = [
     slug: 'cheddar-cheese',
     id: 'cheddar-cheese',
     name: 'BAKMIEBITES POPCORN',
-    flavour: 'CHEDDAR CHEESE',
-    tagline: 'Golden melted cheddar coating every single fluffy kernel.',
+    flavour: 'CHEESE BURST',
+    tagline: 'Rich aged cheddar burst coating every single fluffy kernel.',
     tag: 'BEST SELLER',
-    showPrice: false,
-    price: '₹240',
-    numericPrice: 240,
     bgColor: 'var(--green)',
     accentTint: '#F2F8ED',
     textColor: 'var(--yellow)',
@@ -159,33 +142,31 @@ export const PRODUCTS: ProductItem[] = [
       '/images/products/pexels-keegan-evans-10986-57043.webp',
       '/images/hero/pexels-kubranurcakiroglu-39215867.webp',
     ],
-    badges: ['NATURAL PROTEIN', 'HIGH FIBRE', 'NO PALM OIL'],
-    highlights: ['Natural Protein', 'High Fibre', 'No Palm Oil'],
+    badges: ['NO PALM OIL', 'RICH IN FIBRE', 'WHOLE GRAIN'],
+    highlights: ['No Palm Oil', 'Rich in Fibre', 'Gluten Free • Non-GMO'],
     description:
-      'Golden melted cheddar seasoning gently dusted over extra-large butterfly popcorn kernels. Velvety, savoury, and intensely satisfying for late-night movie sessions.',
+      'Golden aged cheddar Cheese Burst seasoning gently dusted in small batches over extra-large Non-GMO butterfly corn kernels. Velvety, savoury, and intensely satisfying for movie sessions.',
     ingredients:
-      'Corn Kernels (71%), Refined Sunflower Oil (18%), Cheddar Cheese Seasoning [Milk Solids, Cheese Powder, Maltodextrin, Salt, Onion Powder, Natural Flavouring Substance, Lactic Acid (E270)]. Contains Milk. (TODO: Verify exact back-of-pack label)',
-    nutrition: {
-      servingSize: '30g (About 1.5 cups)',
-      items: [
-        { label: 'Energy (Calories)', per100g: '505 kcal', perServing: '152 kcal' },
-        { label: 'Protein', per100g: '9.0 g', perServing: '2.7 g' },
-        { label: 'Dietary Fibre', per100g: '8.5 g', perServing: '2.5 g' },
-        { label: 'Total Carbohydrates', per100g: '60.0 g', perServing: '18.0 g' },
-        { label: 'Total Fat (Sunflower Oil)', per100g: '25.0 g', perServing: '7.5 g' },
-        { label: 'Saturated Fat', per100g: '3.4 g', perServing: '1.0 g' },
-        { label: 'Trans Fat', per100g: '0.0 g', perServing: '0.0 g' },
-        { label: 'Cholesterol', per100g: '2.0 mg', perServing: '0.6 mg' },
-        { label: 'Sodium', per100g: '540 mg', perServing: '162 mg' },
-      ],
-    },
+      'Corn, edible sunflower oil, Cheese Burst Seasoning [Milk Solids, Aged Cheddar Cheese Powder, Onion Powder, Natural Seasoning Extracts, Salt, Acidity Regulator]. Allergen Declaration: Contains Milk. Zero Palm Oil.',
+    allergen: 'Contains Milk',
+    storage:
+      'Store in a cool, dry place away from direct sunlight. Do not consume if the pack is damaged or tampered with.',
+    nutritionProfile: [
+      { label: 'Grain Base', value: 'Whole-Grain Non-GMO Corn' },
+      { label: 'Cooking Oil', value: 'Edible Sunflower Oil' },
+      { label: 'Dietary Fibre', value: 'Rich in Natural Fibre' },
+      { label: 'Fat & Palm Oil', value: 'Trans Fat Free · No Palm Oil' },
+      { label: 'Allergen Declaration', value: 'Contains Milk' },
+      { label: 'Craft Standard', value: 'Small Batch + Made at Home' },
+    ],
     tastesFeelsDoes: {
       tastesTitle: 'TASTES RICH & SAVOURY',
       tastesDesc: 'Deep aged cheddar warmth with a buttery aroma that fills the room upon opening.',
       feelsTitle: 'FEELS MELT-IN-MOUTH',
       feelsDesc: 'Fluffy large kernels that dissolve cleanly without annoying unpopped hulls.',
       doesTitle: 'DOES DELIVER REAL ENERGY',
-      doesDesc: 'Packed with whole-grain sustenance and satisfying protein to crush afternoon hunger.',
+      doesDesc:
+        'Packed with whole-grain sustenance and satisfying protein to crush afternoon hunger.',
     },
     related: ['peri-peri', 'tangy-tomato', 'variety-trio'],
   },
@@ -196,41 +177,38 @@ export const PRODUCTS: ProductItem[] = [
     flavour: 'VARIETY 3-PACK',
     tagline: 'All 3 signature flavours in one supreme crunch box.',
     tag: 'TRIO PACK',
-    showPrice: false,
-    price: '₹349',
-    numericPrice: 349,
     bgColor: 'var(--sky)',
     accentTint: '#EEF9FC',
     textColor: 'var(--teal)',
     image: '/images/products/pexels-john-booth-70201160-8610548.webp',
     images: [
       '/images/products/pexels-john-booth-70201160-8610548.webp',
-      '/images/products/pexels-sarah-rosado-1025745902-39816189.webp',
+      '/images/products/peri-peri-pack-front.webp',
       '/images/products/pexels-75310099-9082450.webp',
       '/images/products/pexels-dan-danu-2163473396-39801911.webp',
     ],
-    badges: ['NATURAL PROTEIN', 'HIGH FIBRE', 'NO PALM OIL'],
-    highlights: ['Natural Protein', 'High Fibre', 'No Palm Oil'],
+    badges: ['NO PALM OIL', 'RICH IN FIBRE', 'WHOLE GRAIN'],
+    highlights: ['No Palm Oil', 'Rich in Fibre', 'Small Batch • Made at Home'],
     description:
-      'Can’t pick just one? The Ultimate BakmieBites Sampler includes Peri Peri, Tangy Tomato, and Cheddar Cheese. Handcrafted in small batches with zero palm oil.',
+      'Can’t pick just one? The Ultimate BakmieBites Sampler includes Peri Peri, Tangy Tomato, and Cheese Burst. Handcrafted in small batches at home with zero palm oil.',
     ingredients:
-      'Contains 1 Pouch of Peri Peri Popcorn, 1 Pouch of Tangy Tomato Popcorn, and 1 Pouch of Cheddar Cheese Popcorn. See individual packs for specific allergen details. (TODO: Verify exact back-of-pack label)',
-    nutrition: {
-      servingSize: '30g (Assorted)',
-      items: [
-        { label: 'Average Energy', per100g: '493 kcal', perServing: '148 kcal' },
-        { label: 'Average Protein', per100g: '8.5 g', perServing: '2.5 g' },
-        { label: 'Average Fibre', per100g: '8.9 g', perServing: '2.7 g' },
-        { label: 'Average Total Fat', per100g: '23.5 g', perServing: '7.0 g' },
-        { label: 'Trans Fat', per100g: '0.0 g', perServing: '0.0 g' },
-        { label: 'Cholesterol', per100g: '< 1 mg', perServing: '< 0.3 mg' },
-      ],
-    },
+      'Contains Peri Peri Popcorn, Tangy Tomato Popcorn, and Cheese Burst Popcorn pouches. Made with Whole-Grain Non-GMO Corn, Edible Sunflower Oil, and Real Spices. Allergen Declaration: Contains / May Contain Milk.',
+    allergen: 'Contains / May Contain Milk',
+    storage:
+      'Store in a cool, dry place away from direct sunlight. Do not consume if any pack is damaged or tampered with.',
+    nutritionProfile: [
+      { label: 'Grain Base', value: 'Whole-Grain Non-GMO Corn' },
+      { label: 'Cooking Oil', value: 'Edible Sunflower Oil' },
+      { label: 'Dietary Fibre', value: 'Rich in Natural Fibre' },
+      { label: 'Fat & Palm Oil', value: 'Trans Fat Free · No Palm Oil' },
+      { label: 'Allergen Declaration', value: 'Contains / May Contain Milk' },
+      { label: 'Craft Standard', value: 'Small Batch + Made at Home' },
+    ],
     tastesFeelsDoes: {
       tastesTitle: 'EVERY CRAVING COVERED',
-      tastesDesc: 'From fiery peri-peri to zesty tomato and decadent cheddar cheese.',
+      tastesDesc: 'From bold Peri Peri to zesty Tangy Tomato and creamy Cheese Burst.',
       feelsTitle: 'ALWAYS FRESH & CRISP',
-      feelsDesc: 'Individually nitro-flushed pouches to lock in maximum crunchiness.',
+      feelsDesc: 'Small-batch sealed pouches to lock in maximum crunchiness.',
       doesTitle: 'PERFECT FOR SHARING',
       doesDesc: 'Great for gifting, weekend hangouts, road trips, and movie nights with friends.',
     },

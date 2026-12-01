@@ -70,17 +70,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     },
   };
 
-  // If showPrice is ever enabled in the data file:
-  if (product.showPrice && product.numericPrice) {
-    jsonLd.offers = {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: product.numericPrice,
-      availability: 'https://schema.org/InStock',
-      url: `https://bakmiebites.vercel.app/products/${product.slug}`,
-    };
-  }
-
   return (
     <div className="min-h-screen bg-[var(--white)] flex flex-col justify-between selection:bg-[var(--yellow)] selection:text-[var(--ink)]">
       <script

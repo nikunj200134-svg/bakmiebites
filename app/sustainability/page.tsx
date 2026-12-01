@@ -43,11 +43,9 @@ export default function SustainabilityPage() {
 
         {/* Content Card */}
         <div className="bg-[var(--white)] rounded-[28px] border-3 border-[var(--ink)] p-6 md:p-12 shadow-sm">
-          {/* Draft Notice */}
-          <div className="mb-6 p-4 rounded-2xl bg-[var(--yellow)]/30 border-2 border-[var(--ink)] text-xs md:text-sm font-body text-[var(--ink)]">
-            <strong>TODO:</strong> Review and verify all environmental metrics with final production
-            specifications before marketing claims are published.
-          </div>
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--yellow)] border-2 border-[var(--ink)] font-display text-xs uppercase tracking-wider text-[var(--ink)] mb-4">
+            A Little More Care in Every Kernel
+          </span>
 
           <h1 className="font-display text-[32px] md:text-[44px] text-[var(--ink)] uppercase leading-tight mb-4">
             SUSTAINABILITY &amp; MINDFUL SNACKING

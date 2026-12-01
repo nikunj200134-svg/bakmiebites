@@ -136,15 +136,27 @@ export function FeatureSplit() {
 
         {/* Right Column (45% / 5 cols): Heading + Subtext + Single Product Card with Stacked Nav */}
         <div className="lg:col-span-5 flex flex-col justify-center">
+          <span className="inline-block w-fit px-3.5 py-1 rounded-full bg-[var(--yellow)] border-2 border-[var(--ink)] font-display text-xs uppercase tracking-wider text-[var(--ink)] mb-3">
+            HANDCRAFTED STORY
+          </span>
+
           <h2 className="section-headline text-[var(--ink)] m-0 leading-tight">
-            <span className="block">BIG FLAVOUR</span>
-            <span className="block text-[var(--orange-red)]">ENERGY.</span>
+            <span className="block">SMALL BATCH.</span>
+            <span className="block text-[var(--orange-red)]">MADE AT HOME.</span>
           </h2>
 
-          <p className="font-body text-[18px] md:text-[20px] text-[var(--ink)]/80 mt-3 mb-6">
-            Handcrafted in small batches with refined sunflower oil, real kitchen spices, and
-            explosive crunch.
+          <p className="font-body text-[17px] md:text-[19px] text-[var(--ink)]/80 mt-3 mb-4">
+            Every batch starts in our kitchen with refined sunflower oil, real spices, and careful
+            heat control—delivering big flavour energy with a little more care in every kernel.
           </p>
+
+          <Link
+            href="/made-with-care"
+            className="inline-flex items-center gap-2 font-display text-sm md:text-base uppercase text-[var(--ink)] hover:text-[var(--orange-red)] underline underline-offset-4 mb-6 w-fit"
+          >
+            <span>EXPLORE OUR PREPARATION PROCESS</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={3} />
+          </Link>
 
           {/* Featured Product Card with Two Stacked Circular Buttons on its Right */}
           <div className="flex items-center gap-4">

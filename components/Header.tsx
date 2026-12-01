@@ -2,29 +2,17 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, MapPin, Mail } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ChevronDown, Menu, X, Mail } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
-import { useContact } from '@/components/ContactContext';
+import { BRAND_NAME } from '@/config/site';
 import { MobileDrawer } from '@/components/MobileDrawer';
 
-interface HeaderProps {
-  onOpenContact?: () => void;
-}
-
-export function Header({ onOpenContact }: HeaderProps) {
+export function Header() {
+  const pathname = usePathname();
   const [flavoursOpen, setFlavoursOpen] = useState(false);
-  const [learnOpen, setLearnOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { openContact } = useContact();
-
-  const handleContact = () => {
-    if (onOpenContact) {
-      onOpenContact();
-    } else {
-      openContact();
-    }
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,32 +22,76 @@ export function Header({ onOpenContact }: HeaderProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setFlavoursOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 w-full bg-[var(--white)] transition-shadow duration-200 ${
         scrolled ? 'shadow-md border-b border-[var(--ink)]/10' : ''
       }`}
     >
-      <div className="max-w-[1440px] mx-auto h-[90px] md:h-[100px] px-4 md:px-10 flex items-center justify-between">
-        {/* Left Navigation: FLAVOURS, LEARN */}
-        <nav className="hidden lg:flex items-center gap-8 text-[var(--ink)] font-display text-[20px] md:text-[22px] tracking-tight uppercase">
-          {/* FLAVOURS Dropdown */}
+      <div className="max-w-[1440px] mx-auto h-[84px] md:h-[96px] px-4 md:px-8 lg:px-10 flex items-center justify-between gap-4">
+        {/* Left Navigation: HOME, ABOUT US, FLAVOURS */}
+        <nav
+          aria-label="Primary left navigation"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[var(--ink)] font-display text-[15px] xl:text-[18px] tracking-tight uppercase"
+        >
+          <Link
+            href="/"
+            className={`hover:text-[var(--orange-red)] transition-colors rounded-md px-1 py-1 whitespace-nowrap ${
+              isActive('/') ? 'text-[var(--orange-red)] underline underline-offset-4' : ''
+            }`}
+          >
+            HOME
+          </Link>
+
+          <Link
+            href="/about"
+            className={`hover:text-[var(--orange-red)] transition-colors rounded-md px-1 py-1 whitespace-nowrap ${
+              isActive('/about') ? 'text-[var(--orange-red)] underline underline-offset-4' : ''
+            }`}
+          >
+            ABOUT US
+          </Link>
+
+          {/* FLAVOURS Dropdown + Link */}
           <div
             className="relative"
             onMouseEnter={() => setFlavoursOpen(true)}
             onMouseLeave={() => setFlavoursOpen(false)}
           >
-            <button
-              onClick={() => setFlavoursOpen(!flavoursOpen)}
-              className="flex items-center gap-1.5 hover:text-[var(--orange-red)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-md px-1 py-1 cursor-pointer"
-              aria-expanded={flavoursOpen}
-            >
-              <span>FLAVOURS</span>
-              <ChevronDown
-                className={`w-5 h-5 transition-transform duration-200 ${flavoursOpen ? 'rotate-180' : ''}`}
-                strokeWidth={3}
-              />
-            </button>
+            <div className="flex items-center gap-0.5">
+              <Link
+                href="/flavours"
+                className={`hover:text-[var(--orange-red)] transition-colors rounded-md px-1 py-1 whitespace-nowrap ${
+                  isActive('/flavours') || isActive('/products')
+                    ? 'text-[var(--orange-red)] underline underline-offset-4'
+                    : ''
+                }`}
+              >
+                OUR FLAVOURS
+              </Link>
+              <button
+                type="button"
+                onClick={() => setFlavoursOpen(!flavoursOpen)}
+                className="p-1 hover:text-[var(--orange-red)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-md cursor-pointer"
+                aria-label="Toggle flavours menu"
+                aria-expanded={flavoursOpen}
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${flavoursOpen ? 'rotate-180' : ''}`}
+                  strokeWidth={3}
+                />
+              </button>
+            </div>
 
             {flavoursOpen && (
               <div className="absolute top-full left-0 pt-2 w-72 z-50">
@@ -69,7 +101,7 @@ export function Header({ onOpenContact }: HeaderProps) {
                       key={prod.slug}
                       href={`/products/${prod.slug}`}
                       onClick={() => setFlavoursOpen(false)}
-                      className="flex items-center justify-between px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[18px] text-[var(--ink)]"
+                      className="flex items-center justify-between px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[17px] text-[var(--ink)]"
                     >
                       <span>{prod.flavour}</span>
                       <span
@@ -90,108 +122,77 @@ export function Header({ onOpenContact }: HeaderProps) {
               </div>
             )}
           </div>
-
-          {/* LEARN Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setLearnOpen(true)}
-            onMouseLeave={() => setLearnOpen(false)}
-          >
-            <button
-              onClick={() => setLearnOpen(!learnOpen)}
-              className="flex items-center gap-1.5 hover:text-[var(--orange-red)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-md px-1 py-1 cursor-pointer"
-              aria-expanded={learnOpen}
-            >
-              <span>LEARN</span>
-              <ChevronDown
-                className={`w-5 h-5 transition-transform duration-200 ${learnOpen ? 'rotate-180' : ''}`}
-                strokeWidth={3}
-              />
-            </button>
-
-            {learnOpen && (
-              <div className="absolute top-full left-0 pt-2 w-64 z-50">
-                <div className="bg-[var(--white)] border-3 border-[var(--ink)] rounded-[20px] p-3 shadow-lg flex flex-col gap-1">
-                  <Link
-                    href="/ingredients"
-                    onClick={() => setLearnOpen(false)}
-                    className="px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[17px] text-[var(--ink)]"
-                  >
-                    ABOUT INGREDIENTS
-                  </Link>
-                  <Link
-                    href="/find-a-store"
-                    onClick={() => setLearnOpen(false)}
-                    className="px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[17px] text-[var(--ink)]"
-                  >
-                    FIND A STORE
-                  </Link>
-                  <Link
-                    href="/faqs"
-                    onClick={() => setLearnOpen(false)}
-                    className="px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[17px] text-[var(--ink)]"
-                  >
-                    FAQS
-                  </Link>
-                  <Link
-                    href="/sustainability"
-                    onClick={() => setLearnOpen(false)}
-                    className="px-4 py-2.5 rounded-[12px] hover:bg-[var(--yellow)] transition-colors font-display text-[17px] text-[var(--ink)]"
-                  >
-                    SUSTAINABILITY
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
         </nav>
 
         {/* Center: Brand Logo Wordmark */}
-        <div className="flex-1 lg:flex-none flex justify-center items-center">
+        <div className="flex-1 lg:flex-none flex justify-start lg:justify-center items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-xl px-2"
+            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-xl px-1 sm:px-2"
           >
-            <span className="font-display text-[32px] md:text-[40px] text-[var(--ink)] tracking-tight uppercase group-hover:text-[var(--orange-red)] transition-colors">
-              BAKMIEBITES
+            <span className="font-display text-[28px] md:text-[32px] xl:text-[38px] text-[var(--ink)] tracking-tight uppercase group-hover:text-[var(--orange-red)] transition-colors">
+              {BRAND_NAME}
             </span>
             <span className="w-3 h-3 rounded-full bg-[var(--yellow)] border-2 border-[var(--ink)] inline-block -mt-3 group-hover:bg-[var(--orange-red)] transition-colors" />
           </Link>
         </div>
 
-        {/* Right Navigation: FIND A STORE, CONTACT */}
-        <div className="hidden lg:flex items-center gap-7 text-[var(--ink)] font-display text-[20px] md:text-[22px] tracking-tight uppercase">
+        {/* Right Navigation: INGREDIENTS, MADE WITH CARE, CONTACT US */}
+        <nav
+          aria-label="Primary right navigation"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[var(--ink)] font-display text-[15px] xl:text-[18px] tracking-tight uppercase"
+        >
           <Link
-            href="/find-a-store"
-            className="flex items-center gap-1.5 hover:text-[var(--orange-red)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-md px-1 py-1 cursor-pointer"
+            href="/ingredients"
+            className={`hover:text-[var(--orange-red)] transition-colors rounded-md px-1 py-1 whitespace-nowrap ${
+              isActive('/ingredients')
+                ? 'text-[var(--orange-red)] underline underline-offset-4'
+                : ''
+            }`}
           >
-            <MapPin className="w-5 h-5" strokeWidth={2.5} />
-            <span>FIND A STORE</span>
+            OUR INGREDIENTS
+          </Link>
+
+          <Link
+            href="/made-with-care"
+            className={`hover:text-[var(--orange-red)] transition-colors rounded-md px-1 py-1 whitespace-nowrap ${
+              isActive('/made-with-care')
+                ? 'text-[var(--orange-red)] underline underline-offset-4'
+                : ''
+            }`}
+          >
+            MADE WITH CARE
+          </Link>
+
+          <Link
+            href="/contact"
+            className={`flex items-center gap-1.5 px-5 py-2 rounded-full border-3 border-[var(--ink)] transition-all hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] whitespace-nowrap ${
+              isActive('/contact')
+                ? 'bg-[var(--orange-red)] text-white'
+                : 'bg-[var(--yellow)] text-[var(--ink)] hover:bg-[var(--orange-red)] hover:text-white'
+            }`}
+          >
+            <Mail className="w-4 h-4" strokeWidth={2.5} />
+            <span>CONTACT US</span>
+          </Link>
+        </nav>
+
+        {/* Mobile Nav Trigger */}
+        <div className="flex lg:hidden items-center gap-2">
+          <Link
+            href="/contact"
+            aria-label="Contact BakmieBites"
+            className="p-2 text-[var(--ink)] hover:text-[var(--orange-red)] transition-colors"
+          >
+            <Mail className="w-6 h-6" strokeWidth={2.5} />
           </Link>
 
           <button
-            onClick={handleContact}
-            className="flex items-center gap-1.5 px-6 py-2.5 rounded-full border-3 border-[var(--ink)] bg-[var(--yellow)] hover:bg-[var(--orange-red)] hover:text-white transition-all hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] cursor-pointer"
-          >
-            <Mail className="w-5 h-5" strokeWidth={2.5} />
-            <span>CONTACT</span>
-          </button>
-        </div>
-
-        {/* Mobile Nav Trigger */}
-        <div className="flex lg:hidden items-center gap-3">
-          <button
-            onClick={handleContact}
-            aria-label="Contact BakmieBites"
-            className="p-2 text-[var(--ink)] hover:text-[var(--orange-red)] transition-colors cursor-pointer"
-          >
-            <Mail className="w-6 h-6" strokeWidth={2.5} />
-          </button>
-
-          <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="p-2 text-[var(--ink)] focus:outline-none cursor-pointer"
+            aria-expanded={mobileMenuOpen}
+            className="p-2 text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] rounded-lg cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-7 h-7" strokeWidth={2.5} />
@@ -203,11 +204,7 @@ export function Header({ onOpenContact }: HeaderProps) {
       </div>
 
       {/* Mobile Drawer */}
-      <MobileDrawer
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-        onOpenContact={handleContact}
-      />
+      <MobileDrawer isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
     </header>
   );
 }

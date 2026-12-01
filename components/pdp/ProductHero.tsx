@@ -37,43 +37,46 @@ export function ProductHero({
   const accordionItems = [
     {
       id: 'ingredients',
-      title: 'INGREDIENTS',
+      title: 'INGREDIENTS & STORAGE',
       content: (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <p>{product.ingredients}</p>
+          {product.storage && (
+            <p className="text-xs text-[var(--ink)]/80">
+              <strong>Storage Instructions:</strong> {product.storage}
+            </p>
+          )}
           <p className="text-xs font-semibold text-[var(--orange-red)]">
-            [Note: Refined sunflower oil used. Free from artificial colors, preservatives, and palm
-            oil.]
+            Made with edible sunflower oil, Non-GMO whole-grain corn, trans fat free, and zero palm
+            oil.
           </p>
         </div>
       ),
     },
     {
       id: 'nutrition',
-      title: 'NUTRITION FACTS',
+      title: 'NUTRITION & CRAFT PROFILE',
       content: (
         <div className="text-xs">
-          <p className="font-bold mb-2">Serving Size: {product.nutrition.servingSize}</p>
+          <p className="font-bold mb-2">Small-Batch Whole-Grain Quality</p>
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b-2 border-[var(--ink)] font-display text-xs">
-                <th className="py-1">Nutrient</th>
-                <th className="py-1">Per 100g</th>
-                <th className="py-1">Per Serving</th>
+                <th className="py-1">Attribute</th>
+                <th className="py-1">Standard</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--ink)]/10">
-              {product.nutrition.items.map((row, i) => (
+              {product.nutritionProfile.map((row, i) => (
                 <tr key={i}>
                   <td className="py-1.5 font-medium">{row.label}</td>
-                  <td className="py-1.5">{row.per100g}</td>
-                  <td className="py-1.5">{row.perServing}</td>
+                  <td className="py-1.5">{row.value}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-[10px] text-[var(--ink)]/60">
-            * Values are approximate. (TODO: Verify against final lab certificate)
+          <p className="mt-3 text-[11px] text-[var(--ink)]/65">
+            * Crafted in small batches with pure refined sunflower oil and whole-grain kernels.
           </p>
         </div>
       ),
@@ -130,13 +133,19 @@ export function ProductHero({
                   <circle cx="150" cy="150" r="170" stroke="white" strokeWidth="8" />
                 </svg>
 
-                <div className="relative z-10 w-full h-full rounded-2xl border-3 border-[var(--ink)] overflow-hidden flex items-center justify-center bg-white shadow-sm">
+                <div
+                  className={`relative z-10 w-full h-full rounded-2xl border-3 border-[var(--ink)] overflow-hidden flex items-center justify-center shadow-sm ${
+                    activeImage.includes('pack-') ? 'bg-[#F5DFB5]' : 'bg-white'
+                  }`}
+                >
                   <Image
                     key={activeImage}
                     src={activeImage}
                     alt={`${product.name} - ${product.flavour}`}
                     fill
-                    className="object-cover animate-in fade-in duration-200"
+                    className={`${
+                      activeImage.includes('pack-') ? 'object-contain p-2' : 'object-cover'
+                    } animate-in fade-in duration-200`}
                     priority
                   />
                 </div>
@@ -164,7 +173,9 @@ export function ProductHero({
                   key={idx}
                   onClick={() => setActiveImage(imgSrc)}
                   aria-label={`View product image ${idx + 1}`}
-                  className={`relative rounded-[18px] border-3 overflow-hidden aspect-square flex items-center justify-center p-2 bg-white transition-all cursor-pointer ${
+                  className={`relative rounded-[18px] border-3 overflow-hidden aspect-square flex items-center justify-center p-2 transition-all cursor-pointer ${
+                    imgSrc.includes('pack-') ? 'bg-[#F5DFB5]' : 'bg-white'
+                  } ${
                     activeImage === imgSrc
                       ? 'border-[var(--ink)] ring-3 ring-[var(--orange-red)] scale-[1.02]'
                       : 'border-[var(--ink)]/40 hover:border-[var(--ink)]'
@@ -174,7 +185,7 @@ export function ProductHero({
                     src={imgSrc}
                     alt={`${product.flavour} thumbnail ${idx + 1}`}
                     fill
-                    className="object-cover"
+                    className={imgSrc.includes('pack-') ? 'object-contain p-1' : 'object-cover'}
                   />
                 </button>
               ))}

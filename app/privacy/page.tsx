@@ -92,8 +92,14 @@ export default function PrivacyPage() {
               </h2>
               <p>
                 If you have any questions regarding this Privacy Policy or your personal
-                information, you can get in touch with us directly using our Contact popup on
-                WhatsApp or Email.
+                information, you can get in touch with us directly on our{' '}
+                <Link
+                  href="/contact"
+                  className="underline font-bold hover:text-[var(--orange-red)]"
+                >
+                  Contact Us page
+                </Link>{' '}
+                via WhatsApp or Email.
               </p>
             </section>
           </div>

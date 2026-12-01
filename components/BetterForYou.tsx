@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Sparkles, Zap, Heart } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Zap, Heart, ArrowRight } from 'lucide-react';
 
 const BENEFITS = [
   {
@@ -90,6 +91,16 @@ export function BetterForYou() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/ingredients"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--ink)] text-white font-display text-base md:text-lg uppercase border-3 border-[var(--ink)] hover:bg-[var(--yellow)] hover:text-[var(--ink)] transition-all shadow-md hover:scale-105 active:scale-95"
+          >
+            <span>SEE FULL INGREDIENTS &amp; NUTRITION</span>
+            <ArrowRight className="w-5 h-5" strokeWidth={3} />
+          </Link>
         </div>
       </div>
     </section>

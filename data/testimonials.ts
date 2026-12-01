@@ -12,12 +12,12 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: '1',
     name: 'AARAV M.',
-    flavour: 'PERI PERI CRUNCH',
+    flavour: 'PERI PERI',
     slug: 'peri-peri',
     quote:
-      'Genuinely the best peri-peri popcorn I have had. You can taste the real roasted chilli and herbs, and zero greasy residue on your fingers. Absolute staple for my late work sessions!',
+      'Genuinely the best peri-peri popcorn I have had. Big crunch, bold peri peri kick with garlic and oregano, and zero palm oil residue on your fingers!',
     stars: 5,
-    thumbnail: '/images/products/pexels-sarah-rosado-1025745902-39816189.webp',
+    thumbnail: '/images/products/peri-peri-pack-front.webp',
   },
   {
     id: '2',
@@ -32,10 +32,10 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: '3',
     name: 'ROHIT K.',
-    flavour: 'CHEDDAR CHEESE',
+    flavour: 'CHEESE BURST',
     slug: 'cheddar-cheese',
     quote:
-      'Super fluffy butterfly kernels with generous cheddar coating on every single piece. The crunch is top-tier and the ingredients list is completely clean.',
+      'Super fluffy butterfly kernels with generous Cheese Burst cheddar coating on every single piece. The crunch is top-tier and the ingredients list is completely clean.',
     stars: 5,
     thumbnail: '/images/products/pexels-dan-danu-2163473396-39801911.webp',
   },

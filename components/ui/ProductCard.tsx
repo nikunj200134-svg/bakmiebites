@@ -41,15 +41,21 @@ export function ProductCard({ product, priority = false, className = '' }: Produ
           </span>
         </div>
 
-        {/* Centered Product Photo with Rounded Frame */}
-        <div className="relative z-10 w-full h-full max-h-[240px] max-w-[280px] rounded-2xl border-3 border-[var(--ink)] overflow-hidden shadow-sm flex items-center justify-center bg-white">
+        {/* Centered Product Photo / Packaging Frame */}
+        <div
+          className={`relative z-10 w-full h-full max-h-[250px] max-w-[280px] rounded-2xl border-3 border-[var(--ink)] overflow-hidden shadow-sm flex items-center justify-center ${
+            product.image.includes('pack-') ? 'bg-[#F5DFB5] p-2' : 'bg-white'
+          }`}
+        >
           <Image
             src={product.image}
             alt={`${product.flavour} Popcorn`}
             fill
             priority={priority}
             loading={priority ? 'eager' : 'lazy'}
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className={`${
+              product.image.includes('pack-') ? 'object-contain p-1.5' : 'object-cover'
+            } group-hover:scale-105 transition-transform duration-300`}
           />
         </div>
       </Link>

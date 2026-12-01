@@ -1,16 +1,18 @@
-'use client';
-
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, MessageSquare } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { useContact } from '@/components/ContactContext';
+
+export const metadata: Metadata = {
+  title: 'Find a Store | BakmieBites Retail & Stockists',
+  description:
+    'Find BakmieBites small-batch gourmet popcorn near you in Gurgaon & Delhi NCR, or contact us for retail stockist enquiries.',
+};
 
 export default function FindAStorePage() {
-  const { openContact } = useContact();
-
   return (
     <div className="min-h-screen bg-[var(--white)] flex flex-col justify-between selection:bg-[var(--yellow)] selection:text-[var(--ink)]">
       <AnnouncementBar />
@@ -46,27 +48,26 @@ export default function FindAStorePage() {
           </div>
 
           <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--white)] border-2 border-[var(--ink)] font-display text-xs md:text-sm uppercase tracking-wide mb-4 text-[var(--ink)]">
-            COMING SOON
+            RETAIL &amp; CAFÉ PARTNERSHIPS
           </span>
 
           <h1 className="font-display text-[36px] sm:text-[46px] md:text-[54px] text-[var(--ink)] uppercase leading-none max-w-xl mx-auto">
-            STORE LOCATOR COMING SOON!
+            GURGAON &amp; DELHI NCR STOCKISTS
           </h1>
 
           <p className="font-body text-base md:text-lg text-[var(--ink)]/85 max-w-lg mx-auto mt-5 leading-relaxed">
-            We are preparing to launch BakmieBites in premium gourmet food stores and local cafés
-            across Gurgaon and Delhi NCR. Want BakmieBites at your local store, or looking for
-            wholesale/bulk party orders?
+            BakmieBites is partnering with select specialty grocers, cafés, and artisanal food
+            markets across Gurgaon and Delhi NCR. Want to stock BakmieBites in your store or cafe?
           </p>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-            <button
-              onClick={() => openContact()}
-              className="w-full sm:w-auto px-8 py-4 rounded-full border-3 border-[var(--ink)] bg-[var(--white)] hover:bg-[var(--orange-red)] hover:text-white text-[var(--ink)] font-display text-lg uppercase tracking-wide transition-all shadow-sm hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto px-8 py-4 rounded-full border-3 border-[var(--ink)] bg-[var(--white)] hover:bg-[var(--orange-red)] hover:text-white text-[var(--ink)] font-display text-lg uppercase tracking-wide transition-all shadow-sm hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5" />
               <span>Contact Us</span>
-            </button>
+            </Link>
 
             <Link
               href="/flavours"

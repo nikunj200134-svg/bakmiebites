@@ -2,13 +2,10 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-interface HeroProps {
-  onShopClick?: () => void;
-}
-
-export function Hero({ onShopClick }: HeroProps) {
+export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -76,18 +73,26 @@ export function Hero({ onShopClick }: HeroProps) {
               FIERY BOLD SEASONING.
             </p>
 
-            {/* Dark pill CTA with interactive hover shine & pulse */}
-            <a
-              href="#snack-section"
-              onClick={onShopClick}
-              className="group relative mt-2 inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full bg-[var(--ink)] text-[var(--white)] font-display text-[20px] md:text-[22px] tracking-wide uppercase hover:bg-[var(--white)] hover:text-[var(--ink)] hover:scale-105 active:scale-95 transition-all duration-200 shadow-md border-3 border-[var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
-            >
-              <span>EXPLORE FLAVOURS</span>
-              <ArrowRight
-                className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1"
-                strokeWidth={3}
-              />
-            </a>
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-4 mt-2">
+              <Link
+                href="/flavours"
+                className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 rounded-full bg-[var(--ink)] text-[var(--white)] font-display text-[18px] md:text-[22px] tracking-wide uppercase hover:bg-[var(--white)] hover:text-[var(--ink)] hover:scale-105 active:scale-95 transition-all duration-200 shadow-md border-3 border-[var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+              >
+                <span>EXPLORE FLAVOURS</span>
+                <ArrowRight
+                  className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1"
+                  strokeWidth={3}
+                />
+              </Link>
+
+              <Link
+                href="/made-with-care"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 md:py-5 rounded-full bg-[var(--white)] text-[var(--ink)] font-display text-[17px] md:text-[20px] tracking-wide uppercase hover:bg-[var(--yellow)] hover:scale-105 active:scale-95 transition-all duration-200 shadow-md border-3 border-[var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+              >
+                <span>MADE WITH CARE</span>
+              </Link>
+            </div>
           </div>
 
           {/* Right Column (5 Cols): Overlapping product packs with interactive 3D parallax */}

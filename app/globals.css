@@ -1,19 +1,19 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   /* Design Tokens from Behance Case Study */
-  --yellow: #FFC800;
-  --ink: #4A1F24;
-  --orange-red: #F04A23;
-  --teal: #5CCFDD;
-  --white: #FFFFFF;
-  --green: #7CB82F;
-  --sky: #66C5E0;
-  --lilac: #BFA3D6;
+  --yellow: #ffc800;
+  --ink: #4a1f24;
+  --orange-red: #f04a23;
+  --teal: #5ccfdd;
+  --white: #ffffff;
+  --green: #7cb82f;
+  --sky: #66c5e0;
+  --lilac: #bfa3d6;
 
   /* Font references */
-  --font-display: var(--font-display-font), "Lilita One", "Titan One", cursive, sans-serif;
-  --font-body: var(--font-body-font), "Cabin", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-font), 'Lilita One', 'Titan One', cursive, sans-serif;
+  --font-body: var(--font-body-font), 'Cabin', system-ui, -apple-system, sans-serif;
 
   /* Radii */
   --radius-container: 32px;
@@ -118,7 +118,8 @@ body {
 
 /* Floating popcorn animation */
 @keyframes softFloat1 {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
@@ -127,7 +128,8 @@ body {
 }
 
 @keyframes softFloat2 {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
@@ -136,7 +138,8 @@ body {
 }
 
 @keyframes softFloat3 {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {

@@ -1,18 +1,20 @@
-'use client';
-
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, MessageSquare } from 'lucide-react';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { useContact } from '@/components/ContactContext';
 import { Accordion } from '@/components/ui/Accordion';
 import { FAQS } from '@/data/faqs';
 
-export default function FAQsPage() {
-  const { openContact } = useContact();
+export const metadata: Metadata = {
+  title: 'FAQs | BakmieBites Gourmet Popcorn',
+  description:
+    'Answers to common questions about BakmieBites whole-grain popcorn, pure sunflower oil, small-batch home crafting, allergens, and retail enquiries.',
+};
 
+export default function FAQsPage() {
   const accordionItems = FAQS.map((faq, i) => ({
     id: `faq-${i}`,
     title: faq.q,
@@ -43,8 +45,8 @@ export default function FAQsPage() {
           </span>
           <h1 className="section-headline text-[var(--ink)] m-0">FREQUENTLY ASKED QUESTIONS</h1>
           <p className="font-body text-base md:text-lg text-[var(--ink)]/80 mt-3 max-w-xl mx-auto">
-            Everything you need to know about BakmieBites ingredients, sourcing, quality, and
-            ordering.
+            Everything you need to know about BakmieBites ingredients, sourcing, small-batch
+            process, and wholesale enquiries.
           </p>
         </div>
 
@@ -59,17 +61,15 @@ export default function FAQsPage() {
             STILL HAVE QUESTIONS?
           </h2>
           <p className="font-body text-base text-[var(--ink)]/85 mt-2 max-w-md mx-auto">
-            Our team is active on WhatsApp and Email to answer questions about flavours, wholesale,
-            or distribution.
+            Visit our Contact Us page for business enquiries, customer feedback, email, or WhatsApp.
           </p>
-          <button
-            type="button"
-            onClick={() => openContact()}
-            className="mt-6 inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--ink)] text-white font-display text-lg uppercase hover:bg-[var(--orange-red)] transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+          <Link
+            href="/contact"
+            className="mt-6 inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--ink)] text-white font-display text-lg uppercase hover:bg-[var(--orange-red)] transition-all shadow-sm hover:scale-105 active:scale-95"
           >
             <MessageSquare className="w-5 h-5" />
             <span>TALK TO US</span>
-          </button>
+          </Link>
         </div>
       </main>
 
