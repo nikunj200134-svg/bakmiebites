@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bakmiebites.vercel.app'),
+  metadataBase: new URL('https://bakmiebites.in'),
   title: 'BakmieBites | Bold Plant-Powered Popcorn',
   description:
     'Handcrafted small-batch gourmet popcorn. Peri Peri, Tangy Tomato, and Cheddar Cheese. Popped in refined sunflower oil with natural protein, zero palm oil, and 100% whole grain.',
