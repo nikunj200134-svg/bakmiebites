@@ -57,6 +57,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: 'CjlydoJrPO-IzzqzYRkWbcP7hvgnl_VcNg0LSj0oS1o',
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
